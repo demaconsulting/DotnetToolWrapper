@@ -11,7 +11,7 @@ need no manual maintenance and match what was built.
 
 ### Features Used
 
-- **Build report** - `--build-version {version} --report {file} --report-depth 1` writes the Markdown build notes:
+- **Build report** - `--build-version {version} --report {file} --depth 1` writes the Markdown build notes:
   version information, changes, fixed bugs, known issues, and dependency updates.
 - **Self-validation** - `--validate --results {file}` writes a TRX file of the built-in tests.
 
