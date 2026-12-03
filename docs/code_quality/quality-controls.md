@@ -25,7 +25,7 @@ The CI quality-checks job runs `lint.ps1`, which fails the build when any of the
 - `dotnet format --verify-no-changes` checks that the C# code matches the `.editorconfig` formatting rules;
 - TextLint checks the spelling of the repository text;
 - LintMark checks the Markdown formatting;
-- yamllint checks the YAML files;
+- YamlLint checks the YAML files;
 - ReqStream, ReviewMark, VersionMark, and SysML2Tools check the requirements, review, version, and architecture
   model configuration; ReviewMark also fails the checks when a file requiring review is not covered by a review-set.
 

@@ -53,7 +53,6 @@ We actively welcome pull requests! To submit a pull request:
 
 - [.NET SDK 11.0 or higher][dotnet-download] (with .NET 8.0, 9.0, and 10.0 runtimes to run all tests)
 - [PowerShell 7 or higher][powershell] (runs the `build.ps1`, `lint.ps1`, and `fix.ps1` scripts)
-- [Python 3][python] (`lint.ps1` and `fix.ps1` install yamllint and yamlfix into a local `.venv`)
 - Git
 - A code editor (Visual Studio, Visual Studio Code, Rider, etc.)
 
@@ -121,8 +120,7 @@ DotnetToolWrapper/
 ├── .reviewmark.yaml         # File review-sets (ReviewMark)
 ├── .textlint.yaml           # Spelling check configuration (TextLint)
 ├── .versionmark.yaml        # Captured tool versions (VersionMark)
-├── .yamlfix.toml            # YAML auto-fix configuration (yamlfix)
-├── .yamllint.yaml           # YAML linting rules (yamllint)
+├── .yamllint.yaml           # YAML linting rules (YamlLint)
 ├── AGENTS.md                # GitHub Copilot agent instructions
 ├── build.ps1                # Build the solution and run the tests (-All, -Changed)
 ├── CODE_OF_CONDUCT.md       # Code of conduct
@@ -131,7 +129,6 @@ DotnetToolWrapper/
 ├── fix.ps1                  # Apply the auto-fixers
 ├── LICENSE                  # MIT License
 ├── lint.ps1                 # Run the lint checks (-All is the CI gate)
-├── pip-requirements.txt     # Python dependencies for yamllint and yamlfix
 ├── README.md                # Project overview
 ├── requirements.yaml        # Root requirements file (ReqStream)
 ├── scripts/
@@ -179,10 +176,10 @@ While iterating, use `-Changed` to run only what the changes affect (add `-DryRu
 `pwsh ./<script> -Help` for the switches. Before opening a pull request, run the full gates once:
 
 ```bash
-# Apply all auto-fixers (dotnet format, LintMark, yamlfix); always exits 0
+# Apply all auto-fixers (dotnet format, LintMark, YamlLint); always exits 0
 pwsh ./fix.ps1 -All
 
-# Run all lint checks (yamllint, TextLint, LintMark, ReqStream, ReviewMark, VersionMark, SysML2Tools,
+# Run all lint checks (YamlLint, TextLint, LintMark, ReqStream, ReviewMark, VersionMark, SysML2Tools,
 # dotnet format); CI runs the same command
 pwsh ./lint.ps1 -All
 
@@ -304,7 +301,6 @@ Thank you for contributing to DotnetToolWrapper! 🎉
 [dotnet-download]: https://dotnet.microsoft.com/download
 [dotnet-tools]: https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools
 [powershell]: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell
-[python]: https://www.python.org/downloads/
 [nuget-docs]: https://learn.microsoft.com/en-us/nuget/
 [github-flow]: https://guides.github.com/introduction/flow/
 [git-commit-guide]: https://chris.beams.io/posts/git-commit/
