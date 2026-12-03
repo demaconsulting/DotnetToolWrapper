@@ -31,15 +31,20 @@ sections:
           - DotnetToolWrapper-OTS-ReqStream-Lint
 
       - id: DotnetToolWrapper-Quality-TextConsistency
-        title: Every build shall check the repository text for spelling errors and Markdown formatting rule violations.
+        title: >-
+          Every build shall check the repository text for spelling errors, Markdown formatting rule violations, and YAML
+          lint rule violations.
         justification: |
-          Documentation, requirements, and source comments are review and compliance evidence,
-          so spelling errors and inconsistent Markdown formatting must be caught before merge.
+          Documentation, requirements, configuration, and source comments are review and compliance
+          evidence, so spelling errors, inconsistent Markdown formatting, and malformed YAML must be
+          caught before merge.
         tags: [quality]
         children:
           - DotnetToolWrapper-OTS-TextLint
           - DotnetToolWrapper-OTS-LintMark-Check
           - DotnetToolWrapper-OTS-LintMark-Fix
+          - DotnetToolWrapper-OTS-YamlLint-Lint
+          - DotnetToolWrapper-OTS-YamlLint-Fix
 
       - id: DotnetToolWrapper-Quality-SoftwareBillOfMaterials
         title: Every build shall produce a validated software bill of materials for the wrapper.

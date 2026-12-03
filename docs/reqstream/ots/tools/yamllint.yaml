@@ -1,0 +1,35 @@
+---
+# YamlLint OTS requirements
+#
+# DemaConsulting.YamlLint.Tool checks the YAML files in lint.ps1 and fixes them in fix.ps1. Its
+# self-validation results are the evidence.
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: YamlLint Requirements
+        requirements:
+          - id: DotnetToolWrapper-OTS-YamlLint-Lint
+            title: >-
+              YamlLint shall report each violation of the rules configured in .yamllint.yaml and exit with a non-zero
+              code, while passing a conforming file.
+            justification: |
+              lint.ps1 relies on YamlLint failing the quality checks when a YAML file (a workflow,
+              requirements, review, or tool configuration file) breaks a configured rule. The
+              self-validation checks that the tool starts, that a clean file passes, that problems
+              are reported, and that the configuration is honored.
+            tags: [ots]
+            tests:
+              - YamlLintTool_VersionDisplay
+              - YamlLintTool_HelpDisplay
+              - YamlLintTool_LintDetectsProblems
+              - YamlLintTool_LintAcceptsCleanFile
+              - YamlLintTool_LintHonorsConfiguration
+
+          - id: DotnetToolWrapper-OTS-YamlLint-Fix
+            title: YamlLint shall repair fixable formatting problems in a YAML file in place.
+            justification: |
+              fix.ps1 runs YamlLint with --fix so that YAML files conform before the lint gate
+              checks them.
+            tags: [ots]
+            tests:
+              - YamlLintTool_FixRepairsProblems

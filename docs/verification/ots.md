@@ -6,7 +6,7 @@ are tools used to build, test, check, and document the wrapper; none of them shi
 ## Verification Strategy
 
 Each OTS item is verified only for the behavior this project relies on, as stated in its requirements in
-`docs/reqstream/ots/`. The evidence comes from one or more of these sources:
+`docs/reqstream/ots/tools/`. The evidence comes from one or more of these sources:
 
 - **Self-validation**: the tool's `--validate` option runs its built-in tests and writes a TRX test-result file in
   the CI job that uses the tool.
@@ -22,9 +22,9 @@ satisfied. The same evidence is produced again on every pull request that upgrad
 An OTS item is accepted when every test listed by its requirements passes in the CI run of the build, and the
 pipeline steps that use the item succeed.
 
-## OTS Items
+## OTS Tools
 
-The following OTS items are described in the sections that follow:
+The following OTS tools are described in the sections that follow; their verification evidence is in `ots/tools/`:
 
 - **BuildMark** - self-validation.
 - **CanvasNet** - self-validation.
@@ -40,3 +40,4 @@ The following OTS items are described in the sections that follow:
 - **VersionMark** - self-validation.
 - **WeasyPrint** - FileAssert checks of the generated PDFs.
 - **xUnit** - the passing project tests.
+- **YamlLint** - self-validation.

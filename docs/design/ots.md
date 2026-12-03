@@ -1,9 +1,9 @@
 # OTS Software Integration Design
 
-This chapter describes how DotnetToolWrapper selects, integrates, and qualifies its off-the-shelf (OTS) software
-items. All of them are tools used to build, test, check, and document the wrapper; none of them is part of the
-shipped wrapper, which depends only on the .NET runtime. The sections that follow cover the specifics of each OTS
-item.
+This chapter describes how DotnetToolWrapper selects, integrates, and qualifies its off-the-shelf (OTS) software items.
+All of them are OTS tools used to build, test, check, and document the wrapper; none of them is part of the shipped
+wrapper, which depends only on the .NET runtime, so there are no runtime OTS items. The sections that follow cover the
+specifics of each OTS item.
 
 ## Selection Criteria
 
@@ -32,8 +32,8 @@ All OTS items except xUnit are .NET local tools, restored with `dotnet tool rest
 `dotnet {command}` from the repository scripts and the CI workflow:
 
 - `build.ps1` builds the solution and runs the xUnit tests;
-- `lint.ps1` runs TextLint, LintMark, ReqStream, ReviewMark, VersionMark, and SysML2Tools as quality checks, and
-  `fix.ps1` runs the LintMark fixer;
+- `lint.ps1` runs YamlLint, TextLint, LintMark, ReqStream, ReviewMark, VersionMark, and SysML2Tools as quality
+  checks, and `fix.ps1` runs the YamlLint and LintMark fixers;
 - every CI job runs VersionMark to capture the versions of the tools it uses;
 - the CI build job runs the Microsoft SBOM tool to generate the software bill of materials, FileAssert to check it,
   and SpdxTool to enhance and validate it;
@@ -46,7 +46,7 @@ process. A tool that fails exits with a non-zero code, which fails the script or
 
 ## Qualification Strategy
 
-Each OTS item has requirements in `docs/reqstream/ots/` that state the behavior the project relies on. The
+Each OTS tool has requirements in `docs/reqstream/ots/tools/` that state the behavior the project relies on. The
 evidence for those requirements is:
 
 - the self-validation of the tool (`--validate`), which writes a TRX test-result file in the CI job that uses
@@ -60,9 +60,14 @@ satisfied. Each OTS requirement is linked as a child of a repository quality req
 accepted, the CI run on the pull request must pass with the new version, which repeats the self-validations and
 checks.
 
-## OTS Items
+## OTS Tools
 
-The following OTS items are described in the sections that follow:
+The OTS tools are parts of the `Toolchain` in `docs/sysml2/model/tools.sysml`, and their design documents are in
+`ots/tools/`:
+
+![OTS tools of DotnetToolWrapper: the parts of the Toolchain](ToolchainView.svg)
+
+The following OTS tools are described in the sections that follow:
 
 - **BuildMark** - generates the build notes from the Git history and GitHub.
 - **CanvasNet** - draws the diagrams of the Pandoc documents and the README picture.
@@ -78,3 +83,4 @@ The following OTS items are described in the sections that follow:
 - **VersionMark** - captures and publishes the versions of the build tools.
 - **WeasyPrint** - renders the HTML of each document to PDF/A.
 - **xUnit** - runs the automated tests and records their results.
+- **YamlLint** - checks and fixes the YAML formatting.

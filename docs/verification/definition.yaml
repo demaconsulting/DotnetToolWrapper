@@ -8,20 +8,21 @@ input-files:
   - docs/verification/dotnet-tool-wrapper.md
   - docs/verification/dotnet-tool-wrapper/program.md
   - docs/verification/ots.md
-  - docs/verification/ots/buildmark.md
-  - docs/verification/ots/canvasnet.md
-  - docs/verification/ots/fileassert.md
-  - docs/verification/ots/lintmark.md
-  - docs/verification/ots/pandoc.md
-  - docs/verification/ots/reqstream.md
-  - docs/verification/ots/reviewmark.md
-  - docs/verification/ots/sbom-tool.md
-  - docs/verification/ots/spdx-tool.md
-  - docs/verification/ots/sysml2tools.md
-  - docs/verification/ots/textlint.md
-  - docs/verification/ots/versionmark.md
-  - docs/verification/ots/weasyprint.md
-  - docs/verification/ots/xunit.md
+  - docs/verification/ots/tools/buildmark.md
+  - docs/verification/ots/tools/canvasnet.md
+  - docs/verification/ots/tools/fileassert.md
+  - docs/verification/ots/tools/lintmark.md
+  - docs/verification/ots/tools/pandoc.md
+  - docs/verification/ots/tools/reqstream.md
+  - docs/verification/ots/tools/reviewmark.md
+  - docs/verification/ots/tools/sbom-tool.md
+  - docs/verification/ots/tools/spdx-tool.md
+  - docs/verification/ots/tools/sysml2tools.md
+  - docs/verification/ots/tools/textlint.md
+  - docs/verification/ots/tools/versionmark.md
+  - docs/verification/ots/tools/weasyprint.md
+  - docs/verification/ots/tools/xunit.md
+  - docs/verification/ots/tools/yamllint.md
 template: template.html
 table-of-contents: true
 number-sections: true

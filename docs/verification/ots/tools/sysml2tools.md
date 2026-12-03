@@ -17,5 +17,5 @@ model of this project:
 
 - **SysML2Tools_LintSelfTest**: lint passes a valid model fixture and reports an error for an invalid one.
 - **SysML2Tools_RenderSvgSelfTest**: render writes a non-empty SVG file for the view of a model fixture.
-- **SysML2Tools_DesignDiagramsSvg**: `SoftwareStructureView.svg` and `DotnetToolWrapperView.svg` were rendered
-  from the model of this project into `docs/design/generated/`.
+- **SysML2Tools_DesignDiagramsSvg**: `SoftwareStructureView.svg`, `DotnetToolWrapperView.svg`, and
+  `ToolchainView.svg` were rendered from the model of this project into `docs/design/generated/`.
