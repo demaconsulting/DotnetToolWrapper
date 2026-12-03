@@ -23,7 +23,7 @@ Local items:
 - **DotnetToolWrapper**: system design.
 - **Program**: unit design.
 
-OTS items:
+OTS tools:
 
 - **BuildMark**: integration and usage design.
 - **CanvasNet**: integration and usage design.
@@ -39,6 +39,7 @@ OTS items:
 - **VersionMark**: integration and usage design.
 - **WeasyPrint**: integration and usage design.
 - **xUnit**: integration and usage design.
+- **YamlLint**: integration and usage design.
 
 The following topics are out of scope:
 
@@ -51,9 +52,9 @@ The following topics are out of scope:
 The software structure is modeled in SysML2 under `docs/sysml2/` and rendered to the diagram below by
 SysML2Tools in the build pipeline. AI agents should query the SysML2 model directly (see the `sysml2tools-query`
 skill) rather than parsing this diagram or the prose elsewhere in this document. The model holds the run-time
-composition of the shipped wrapper: the DotnetToolWrapper system and its Program unit. The OTS items are modeled
-in the separate `OtsDependencies` package only so that their artifact locations can be queried; they are not
-parts of the system, because none of them is shipped with the wrapper.
+composition of the shipped wrapper: the DotnetToolWrapper system and its Program unit. The OTS tools are modeled
+as parts of the `Toolchain` in the separate `OtsTools` package; they are not parts of the system, because none of
+them is shipped with the wrapper.
 
 ![Software structure of DotnetToolWrapper: the DotnetToolWrapper system containing the Program unit](SoftwareStructureView.svg)
 
@@ -104,12 +105,12 @@ For DotnetToolWrapper the local items map to these files:
   source `src/DemaConsulting.DotnetToolWrapper/Program.cs`; tests
   `test/DemaConsulting.DotnetToolWrapper.Tests/ProgramTests.cs`.
 
-OTS items have integration/usage design documentation parallel to system folders, and are modeled in
-`docs/sysml2/model/ots.sysml`:
+OTS tools have integration/usage design documentation parallel to system folders, and are modeled as parts of the
+`Toolchain` in `docs/sysml2/model/tools.sysml`:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml`
-- Design: `docs/design/ots/{ots-name}.md`
-- Verification: `docs/verification/ots/{ots-name}.md`
+- Requirements: `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Design: `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets: defined in `.reviewmark.yaml`
 

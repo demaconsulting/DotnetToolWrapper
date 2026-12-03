@@ -92,18 +92,8 @@ DotnetToolWrapper has no OTS or Shared Package dependencies at run time. It uses
 (`System.Text.Json`, `System.Diagnostics.Process`, and `System.Runtime.InteropServices.RuntimeInformation`), which
 is part of the .NET runtime it runs on.
 
-The OTS items below build, check, test, and document the wrapper; none of them ships with it:
-
-- **xUnit**: runs the unit and system tests - see *xUnit* in *OTS Software Integration Design*.
-- **ReqStream**: checks the requirements and traces them to the tests - see *ReqStream*.
-- **ReviewMark**: checks the review configuration and generates the review plan and report - see *ReviewMark*.
-- **BuildMark** and **VersionMark**: generate the build notes and record the tool versions - see *BuildMark* and
-  *VersionMark*.
-- **TextLint** and **LintMark**: check the spelling and the Markdown formatting - see *TextLint* and *LintMark*.
-- **SysML2Tools**: lints the architecture model and renders its diagrams - see *SysML2Tools*.
-- **SpdxTool**: enhances and validates the software bill of materials - see *SpdxTool*.
-- **Pandoc**, **CanvasNet**, **WeasyPrint**, and **FileAssert**: build and check the release documents - see
-  *Pandoc*, *CanvasNet*, *WeasyPrint*, and *FileAssert*.
+The OTS tools that build, check, test, and document the wrapper never ship with it, so they are not dependencies of
+the system; they are parts of the Toolchain described in *OTS Software Integration Design*.
 
 ## Risk Control Measures
 

@@ -20,7 +20,7 @@ Local items:
 - **DotnetToolWrapper**: system verification.
 - **Program**: unit verification.
 
-OTS items:
+OTS tools:
 
 - **BuildMark**: verification evidence.
 - **CanvasNet**: verification evidence.
@@ -36,6 +36,7 @@ OTS items:
 - **VersionMark**: verification evidence.
 - **WeasyPrint**: verification evidence.
 - **xUnit**: verification evidence.
+- **YamlLint**: verification evidence.
 
 The following topics are out of scope:
 
@@ -82,11 +83,11 @@ For DotnetToolWrapper the local items map to these files:
   `docs/verification/dotnet-tool-wrapper/program.md`; source `src/DemaConsulting.DotnetToolWrapper/Program.cs`;
   tests `test/DemaConsulting.DotnetToolWrapper.Tests/ProgramTests.cs`.
 
-OTS items have parallel artifacts:
+OTS tools have parallel artifacts:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml`
-- Design: `docs/design/ots/{ots-name}.md`
-- Verification: `docs/verification/ots/{ots-name}.md`
+- Requirements: `docs/reqstream/ots/tools/{tool-name}.yaml`
+- Design: `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets: defined in `.reviewmark.yaml`
 

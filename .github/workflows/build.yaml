@@ -38,11 +38,6 @@ jobs:
         run: >
           dotnet tool restore
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
-
       # === CAPTURE TOOL VERSIONS ===
       # VersionMark records the versions of the tools this job uses; the build-docs job publishes
       # them in the Build Notes.
@@ -53,7 +48,7 @@ jobs:
           mkdir -p artifacts
           dotnet versionmark --capture --job-id "quality" \
             --output "artifacts/versionmark-quality.json" -- \
-            dotnet git versionmark textlint lintmark reqstream reviewmark sysml2tools
+            dotnet git versionmark textlint lintmark yamllint reqstream reviewmark sysml2tools
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
       # This section captures the self-validation results of the lint tools as OTS evidence
@@ -74,6 +69,12 @@ jobs:
           dotnet lintmark
           --validate
           --results artifacts/lintmark-self-validation.trx
+
+      - name: Run YamlLint self-validation
+        run: >
+          dotnet yamllint
+          --validate
+          --results artifacts/yamllint-self-validation.trx
 
       # === RUN QUALITY CHECKS ===
       # This section runs the linting and quality checks for the project.
@@ -353,7 +354,7 @@ jobs:
           dotnet buildmark
           --build-version ${{ inputs.semver }}
           --report docs/build_notes/generated/build_notes.md
-          --report-depth 1
+          --depth 1
 
       - name: Publish Tool Versions with VersionMark
         shell: bash

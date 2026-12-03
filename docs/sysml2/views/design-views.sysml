@@ -2,8 +2,8 @@
 // view) and embedded in the Software Design Document. `expose` scopes what each diagram shows;
 // the view definition or `render` member only selects the drawing style.
 //
-// The OTS items in model/ots.sysml are build, test, and documentation tools rather than parts of
-// the shipped wrapper, so no view draws them; the OTS integration design lists them instead.
+// The OTS tools in model/tools.sysml build, test, and document the wrapper but never ship, so they are
+// parts of the Toolchain, which ToolchainView draws, rather than of the system.
 package DotnetToolWrapperDesignViews {
     private import StandardViewDefinitions::*;
     private import Views::*;
@@ -18,5 +18,10 @@ package DotnetToolWrapperDesignViews {
         expose DotnetToolWrapperSystem;
         expose DotnetToolWrapperSystem::*;
         render asInterconnectionDiagram;
+    }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
     }
 }
