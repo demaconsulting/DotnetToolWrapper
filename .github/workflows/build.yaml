@@ -185,13 +185,17 @@ jobs:
           --result artifacts/spdx-tool-self-validation.trx
 
       - name: Build
+        env:
+          VERSION: ${{ inputs.semver }}
+          WINVER: ${{ inputs.winver }}
+        shell: bash
         run: >
           dotnet build
           DemaConsulting.DotnetToolWrapper.slnx
           --configuration Release
-          --property:Version=${{ inputs.semver }}
-          --property:InformationalVersion=${{ inputs.semver }}
-          --property:AssemblyVersion=${{ inputs.winver }}
+          --property:Version="$VERSION"
+          --property:InformationalVersion="$VERSION"
+          --property:AssemblyVersion="$WINVER"
 
       - name: Create Drop Folder
         shell: bash
@@ -214,12 +218,15 @@ jobs:
           cp src/DemaConsulting.DotnetToolWrapper/bin/Release/net11.0/*.deps.json drop/net11.0
 
       - name: Generate SBOM
+        env:
+          VERSION: ${{ inputs.semver }}
+        shell: bash
         run: >
           dotnet sbom-tool generate
           -b drop
           -bc src/DemaConsulting.DotnetToolWrapper
           -pn DemaConsulting.DotnetToolWrapper
-          -pv ${{ inputs.semver }}
+          -pv "$VERSION"
           -ps DemaConsulting
           -nsb https://DemaConsulting.com/DotnetToolWrapper
 
@@ -348,11 +355,13 @@ jobs:
           --results artifacts/versionmark-self-validation.trx
 
       - name: Generate Build Notes with BuildMark
+        shell: bash
         env:
+          VERSION: ${{ inputs.semver }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >
           dotnet buildmark
-          --build-version ${{ inputs.semver }}
+          --build-version "$VERSION"
           --report docs/build_notes/generated/build_notes.md
           --depth 1
 
@@ -366,11 +375,13 @@ jobs:
           -- "artifacts/**/versionmark-*.json"
 
       - name: Generate Build Notes HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/build_notes/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/build_notes/generated/build_notes.html
 
@@ -401,11 +412,13 @@ jobs:
         run: mkdir -p docs/code_quality/generated
 
       - name: Generate Code Quality HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_quality/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_quality/generated/quality.html
 
@@ -455,11 +468,13 @@ jobs:
           --report-depth 1
 
       - name: Generate Review Plan HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_review_plan/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_review_plan/generated/plan.html
 
@@ -471,11 +486,13 @@ jobs:
           "docs/generated/DotnetToolWrapper Review Plan.pdf"
 
       - name: Generate Review Report HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_review_report/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_review_report/generated/report.html
 
@@ -519,11 +536,13 @@ jobs:
           'docs/sysml2/views/design-views.sysml'
 
       - name: Generate Design HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/design/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/design/generated/design.html
 
@@ -549,11 +568,13 @@ jobs:
         run: mkdir -p docs/verification/generated
 
       - name: Generate Verification HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/verification/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/verification/generated/verification.html
 
@@ -579,11 +600,13 @@ jobs:
         run: mkdir -p docs/user_guide/generated
 
       - name: Generate User Guide HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/user_guide/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/user_guide/generated/user_guide.html
 
@@ -636,11 +659,13 @@ jobs:
           --enforce
 
       - name: Generate Requirements HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/requirements_doc/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/requirements_doc/generated/requirements.html
 
@@ -652,11 +677,13 @@ jobs:
           "docs/generated/DotnetToolWrapper Requirements Document.pdf"
 
       - name: Generate Trace Matrix HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.semver }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/requirements_report/definition.yaml
-          --metadata version="${{ inputs.semver }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/requirements_report/generated/trace_matrix.html
 
