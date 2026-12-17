@@ -22,14 +22,14 @@
       "rollForward": false
     },
     "demaconsulting.buildmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "buildmark"
       ],
       "rollForward": false
     },
     "demaconsulting.versionmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "versionmark"
       ],
@@ -92,7 +92,7 @@
       "rollForward": false
     },
     "demaconsulting.canvasnet.tool": {
-      "version": "0.2.1",
+      "version": "0.2.2",
       "commands": [
         "canvasnet"
       ],
