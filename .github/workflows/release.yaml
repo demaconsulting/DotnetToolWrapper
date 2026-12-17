@@ -92,3 +92,4 @@ jobs:
           bodyFile: documents/build_notes.md
           generateReleaseNotes: false
           tag: ${{ inputs.semver }}
+          prerelease: ${{ contains(inputs.semver, '-') }}
