@@ -42,7 +42,8 @@ tests:
           - contains: '"CycloneDX"'
           - contains: '"DotnetToolWrapper"'
           - contains: '"DEMA Consulting"'
-          - contains: '"MIT"'
+          - matches: '"name": "DotnetToolWrapper",\s*"version": "[^"]+",\s*"licenses": \[\s*\{\s*"license": \{\s*"id": "MIT"'
+          - matches: '"alg": "SHA-256",\s*"content": "[0-9a-f]{64}"'
           - contains: pkg:github/demaconsulting/dotnettoolwrapper@
           - contains: net8.0/DemaConsulting.DotnetToolWrapper.dll
           - contains: net9.0/DemaConsulting.DotnetToolWrapper.dll
@@ -68,6 +69,8 @@ tests:
           - contains: '"SPDX-2.3"'
           - contains: '"DotnetToolWrapper"'
           - contains: 'Organization: DEMA Consulting'
+          - matches: '"licenseDeclared": "MIT",\s*"name": "DotnetToolWrapper"'
+          - matches: '"algorithm": "SHA256",\s*"checksumValue": "[0-9a-f]{64}"'
           - contains: https://github.com/demaconsulting/DotnetToolWrapper/sbom/
           - contains: pkg:github/demaconsulting/dotnettoolwrapper@
           - contains: ./net8.0/DemaConsulting.DotnetToolWrapper.dll

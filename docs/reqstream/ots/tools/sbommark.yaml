@@ -22,7 +22,7 @@ sections:
               SBOM into their own. The self-validation proves the generation of both formats, and
               FileAssert checks, right after generation, that both SBOMs name the DotnetToolWrapper
               subject with its supplier, license, and package URL and list the wrapper files of each
-              target framework.
+              target framework with their SHA-256 hashes.
             tags: [ots]
             tests:
               - SbomMarkTool_GenerateBothFormats

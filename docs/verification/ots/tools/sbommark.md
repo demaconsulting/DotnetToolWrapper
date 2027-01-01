@@ -23,7 +23,9 @@ SBOM or an SBOM has an NTIA 2021 finding, so a passing build shows that SbomMark
 - **SbomMarkTool_CheckAndReportBothFormats**: `check` reads both a CycloneDX and an SPDX SBOM.
 - **SbomMark_ReleaseSboms**: `dist/DotnetToolWrapper.cdx.json` and `dist/DotnetToolWrapper.spdx.json` each exist
   once; the CycloneDX SBOM names CycloneDX, the DotnetToolWrapper subject with the `DEMA Consulting` supplier, the
-  MIT license, and the `pkg:github/demaconsulting/dotnettoolwrapper@` package URL, and lists twelve files; the SPDX
-  SBOM declares `SPDX-2.3`, a namespace under `https://github.com/demaconsulting/DotnetToolWrapper/sbom/`, at least
-  two creators, the same subject and package URL, and twelve files; both list
-  `DemaConsulting.DotnetToolWrapper.dll` in the `net8.0`, `net9.0`, `net10.0`, and `net11.0` folders.
+  `MIT` license as the first license of the subject, and the `pkg:github/demaconsulting/dotnettoolwrapper@` package
+  URL, and lists twelve files; the SPDX SBOM declares `SPDX-2.3`, a namespace under
+  `https://github.com/demaconsulting/DotnetToolWrapper/sbom/`, at least two creators, the same subject with `MIT` as
+  its declared license, the same package URL, and twelve files; both list `DemaConsulting.DotnetToolWrapper.dll` in
+  the `net8.0`, `net9.0`, `net10.0`, and `net11.0` folders, and both hold a SHA-256 hash with a 64-digit hexadecimal
+  value (`SHA-256` in CycloneDX, `SHA256` in SPDX).
