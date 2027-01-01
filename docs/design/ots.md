@@ -17,14 +17,15 @@ OTS items are selected when they:
 
 ## Version Management Policy
 
-Every OTS tool is pinned to an exact version in the local tool manifest `.config/dotnet-tools.json`, with
-`rollForward` disabled where the tool supports it, and the xUnit packages are pinned in the package references of
-the test project. A build therefore always uses the same tool versions, on a developer machine and in CI.
-Upgrades are proposed by Dependabot or made by a maintainer, and go through the normal pull request review and
-CI checks; an upgrade that changes the behavior a tool is relied on for also requires an update of its
-integration design and requirements. Version numbers are recorded in the software bill of materials, not in this
-document. The manifest also pins DocDown, which development agents use to read PDF and Office documents; it plays no
-part in building, testing, checking, or documenting the wrapper, so it is not an OTS item.
+Every OTS tool is pinned to an exact version in the local tool manifest `.config/dotnet-tools.json`, with `rollForward`
+disabled where the tool supports it, and the xUnit packages are pinned in the package references of the test project. A
+build therefore always uses the same tool versions, on a developer machine and in CI. Upgrades are proposed by
+Dependabot or made by a maintainer, and go through the normal pull request review and CI checks; an upgrade that changes
+the behavior a tool is relied on for also requires an update of its integration design and requirements. Version numbers
+are recorded in the tool manifest and the test project, and VersionMark publishes the tool versions used by each build
+in the Build Notes; they are not recorded in this document. The manifest also pins DocDown, which development agents use
+to read PDF and Office documents; it plays no part in building, testing, checking, or documenting the wrapper, so it is
+not an OTS item.
 
 ## General Integration Approach
 
@@ -35,8 +36,8 @@ All OTS items except xUnit are .NET local tools, restored with `dotnet tool rest
 - `lint.ps1` runs YamlLint, TextLint, LintMark, ReqStream, ReviewMark, VersionMark, and SysML2Tools as quality
   checks, and `fix.ps1` runs the YamlLint and LintMark fixers;
 - every CI job runs VersionMark to capture the versions of the tools it uses;
-- the CI build job runs the Microsoft SBOM tool to generate the software bill of materials, FileAssert to check it,
-  and SpdxTool to enhance and validate it;
+- the CI build job runs SbomMark to generate, verify, and check the software bills of materials of the release zip,
+  and FileAssert to check their content;
 - the CI documents job runs BuildMark, VersionMark, ReviewMark, SysML2Tools, Pandoc, CanvasNet, WeasyPrint,
   FileAssert, and ReqStream to build and check the release documents.
 
@@ -52,7 +53,7 @@ evidence for those requirements is:
 - the self-validation of the tool (`--validate`), which writes a TRX test-result file in the CI job that uses
   the tool;
 - the FileAssert checks of the files a tool generates, for tools without a self-validation of the used
-  behavior (Pandoc, WeasyPrint, and the Microsoft SBOM tool) and for the rendered design diagrams;
+  behavior (Pandoc, WeasyPrint, and the folder SBOM generation of SbomMark) and for the rendered design diagrams;
 - the passing test suite for xUnit.
 
 ReqStream traces every OTS requirement to these results and fails the build with `--enforce` when one is not
@@ -76,8 +77,7 @@ The following OTS tools are described in the sections that follow:
 - **Pandoc** - converts the Markdown sources of each document to HTML.
 - **ReqStream** - checks the requirements and traces them to test evidence.
 - **ReviewMark** - checks the review configuration and generates the review plan and report.
-- **SbomTool** - generates the software bill of materials (Microsoft SBOM tool).
-- **SpdxTool** - enhances, validates, and summarizes the software bill of materials.
+- **SbomMark** - generates, verifies, and checks the software bills of materials of the release zip.
 - **SysML2Tools** - lints, queries, and renders the SysML2 architecture model.
 - **TextLint** - checks the spelling of the repository text.
 - **VersionMark** - captures and publishes the versions of the build tools.

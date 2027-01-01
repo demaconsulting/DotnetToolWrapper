@@ -133,8 +133,7 @@ DotnetToolWrapper/
 ├── requirements.yaml        # Root requirements file (ReqStream)
 ├── scripts/
 │   └── ProjectScripts.psm1  # Shared scoping logic of the build/lint/fix scripts (never edit here)
-├── SECURITY.md              # Security policy
-└── spdx-workflow.yaml       # SBOM enhancement workflow
+└── SECURITY.md              # Security policy
 ```
 
 ## Code Style and Standards
@@ -265,7 +264,8 @@ Releases are managed by project maintainers using GitHub Actions:
    (for example `1.2.3.0`), and the `publish` choice
 2. The workflow builds, tests, and packages the wrapper, and builds the release documents
 3. When publishing, it creates the tag `{semver}` and a GitHub release with the Build Notes as its release notes
-4. The release includes `DotnetToolWrapper.zip`, the SPDX SBOM, and the User Guide, Software Design Document,
+4. The release includes `DotnetToolWrapper.zip`, its CycloneDX and SPDX SBOMs (`DotnetToolWrapper.cdx.json` and
+   `DotnetToolWrapper.spdx.json`), and the User Guide, Software Design Document,
    Software Verification Design Document, Requirements Document, Trace Matrix, Review Plan, Review Report, Build
    Notes, and Code Quality Report PDFs
 

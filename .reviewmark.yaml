@@ -165,19 +165,12 @@ reviews:
       - docs/design/ots/tools/reviewmark.md
       - docs/verification/ots/tools/reviewmark.md
 
-  - id: OTS-SbomTool
-    title: Review that SbomTool Provides Required Functionality
+  - id: OTS-SbomMark
+    title: Review that SbomMark Provides Required Functionality
     paths:
-      - docs/reqstream/ots/tools/sbom-tool.yaml
-      - docs/design/ots/tools/sbom-tool.md
-      - docs/verification/ots/tools/sbom-tool.md
-
-  - id: OTS-SpdxTool
-    title: Review that SpdxTool Provides Required Functionality
-    paths:
-      - docs/reqstream/ots/tools/spdx-tool.yaml
-      - docs/design/ots/tools/spdx-tool.md
-      - docs/verification/ots/tools/spdx-tool.md
+      - docs/reqstream/ots/tools/sbommark.yaml
+      - docs/design/ots/tools/sbommark.md
+      - docs/verification/ots/tools/sbommark.md
 
   - id: OTS-SysML2Tools
     title: Review that SysML2Tools Provides Required Functionality

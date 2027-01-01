@@ -1,0 +1,57 @@
+---
+# SbomMark OTS requirements
+#
+# DemaConsulting.SbomMark.Tool writes the CycloneDX and SPDX software bills of materials (SBOMs) of
+# DotnetToolWrapper.zip in the CI build job, verifies the zip against them, and checks them against the
+# NTIA 2021 minimum elements. Its self-validation results and the FileAssert check of the generated
+# SBOMs are the evidence.
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: SbomMark Requirements
+        requirements:
+          - id: DotnetToolWrapper-OTS-SbomMark-Generate
+            title: >-
+              SbomMark shall generate a CycloneDX and an SPDX SBOM of a folder that list every file of the folder
+              with its hashes and name the subject with its supplier, license, and package URL.
+            justification: |
+              DotnetToolWrapper is not a NuGet package but a zip with one folder per target framework,
+              so the CI build job runs 'sbommark generate --folder' on the drop folder that the zip
+              holds. The release publishes both SBOMs next to DotnetToolWrapper.zip, so that consumers,
+              including the tool packages that embed the wrapper, can inventory the wrapper and merge its
+              SBOM into their own. The self-validation proves the generation of both formats, and
+              FileAssert checks, right after generation, that both SBOMs name the DotnetToolWrapper
+              subject with its supplier, license, and package URL and list the wrapper files of each
+              target framework with their SHA-256 hashes.
+            tags: [ots]
+            tests:
+              - SbomMarkTool_GenerateBothFormats
+              - SbomMark_ReleaseSboms
+
+          - id: DotnetToolWrapper-OTS-SbomMark-Verify
+            title: >-
+              SbomMark shall fail the verification of an archive whose files differ from the files that its SBOM
+              lists.
+            justification: |
+              The CI build job runs 'sbommark verify' on DotnetToolWrapper.zip against each SBOM, so a zip
+              with a file that was added, removed, or changed after the SBOMs were generated fails the
+              build. The self-validation proves that a matching package verifies and that a modified and
+              a removed file are detected.
+            tags: [ots]
+            tests:
+              - SbomMarkTool_VerifyPackage
+              - SbomMarkTool_VerifyDetectsModifiedFile
+              - SbomMarkTool_VerifyDetectsRemovedFile
+
+          - id: DotnetToolWrapper-OTS-SbomMark-Check
+            title: SbomMark shall fail the conformance check of an SBOM that has a finding.
+            justification: |
+              The CI build job runs 'sbommark check --profile ntia-2021' on both the CycloneDX and the
+              SPDX SBOM, so an SBOM that lacks an NTIA 2021 minimum element fails the build, while a
+              conforming SBOM passes. The self-validation proves that a check fails on a finding, passes
+              on a clean document, and reads both formats.
+            tags: [ots]
+            tests:
+              - SbomMarkTool_CheckFailsOnFinding
+              - SbomMarkTool_CheckPassesCleanDocument
+              - SbomMarkTool_CheckAndReportBothFormats

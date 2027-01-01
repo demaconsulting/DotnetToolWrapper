@@ -20,8 +20,7 @@ input-files:
   - docs/design/ots/tools/pandoc.md
   - docs/design/ots/tools/reqstream.md
   - docs/design/ots/tools/reviewmark.md
-  - docs/design/ots/tools/sbom-tool.md
-  - docs/design/ots/tools/spdx-tool.md
+  - docs/design/ots/tools/sbommark.md
   - docs/design/ots/tools/sysml2tools.md
   - docs/design/ots/tools/textlint.md
   - docs/design/ots/tools/versionmark.md

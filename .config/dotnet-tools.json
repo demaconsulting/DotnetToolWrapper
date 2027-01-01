@@ -2,18 +2,6 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "microsoft.sbom.dotnettool": {
-      "version": "4.1.13",
-      "commands": [
-        "sbom-tool"
-      ]
-    },
-    "demaconsulting.spdxtool": {
-      "version": "3.0.0",
-      "commands": [
-        "spdx-tool"
-      ]
-    },
     "demaconsulting.reqstream": {
       "version": "2.0.1",
       "commands": [
@@ -102,6 +90,13 @@
       "version": "0.4.0",
       "commands": [
         "docdown"
+      ],
+      "rollForward": false
+    },
+    "demaconsulting.sbommark.tool": {
+      "version": "0.3.0",
+      "commands": [
+        "sbommark"
       ],
       "rollForward": false
     }

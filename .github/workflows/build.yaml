@@ -140,9 +140,10 @@ jobs:
           name: artifacts-test-${{ matrix.os }}
           path: artifacts/tests/
 
-  # Builds the versioned wrapper, collects the per-framework drop folders, and
-  # generates the SBOM. The 'build-artifacts' artifact is consumed by the
-  # release workflow to assemble DotnetToolWrapper.zip.
+  # Builds the versioned wrapper, collects the per-framework drop folders, packs them into
+  # DotnetToolWrapper.zip, and writes its CycloneDX and SPDX SBOMs with SbomMark. The zip and the
+  # SBOMs are uploaded as the 'build-artifacts' artifact, which the release workflow attaches to the
+  # GitHub release.
   build:
     name: Build Artifacts
     needs: test
@@ -176,13 +177,13 @@ jobs:
         run: |
           dotnet versionmark --capture --job-id "build" \
             --output "artifacts/versionmark-build.json" -- \
-            dotnet git versionmark sbom-tool fileassert spdx-tool
+            dotnet git versionmark sbommark fileassert
 
-      - name: Run SpdxTool self-validation
+      - name: Run SbomMark self-validation
         run: >
-          dotnet spdx-tool
+          dotnet sbommark
           --validate
-          --result artifacts/spdx-tool-self-validation.trx
+          --results artifacts/sbommark-self-validation.trx
 
       - name: Build
         env:
@@ -217,42 +218,65 @@ jobs:
           cp src/DemaConsulting.DotnetToolWrapper/bin/Release/net11.0/*.runtimeconfig.json drop/net11.0
           cp src/DemaConsulting.DotnetToolWrapper/bin/Release/net11.0/*.deps.json drop/net11.0
 
-      - name: Generate SBOM
+      # SbomMark describes the files that DotnetToolWrapper.zip holds: it hashes every file of the drop
+      # folder and reads the restore graph of the wrapper project for the packages used to build it. The
+      # subject options name the supplier, license, package URL, and home page; the SBOM identity is
+      # random under a namespace base that this repository owns. The files are renamed after the zip.
+      - name: Generate SBOMs with SbomMark
         env:
           VERSION: ${{ inputs.semver }}
         shell: bash
-        run: >
-          dotnet sbom-tool generate
-          -b drop
-          -bc src/DemaConsulting.DotnetToolWrapper
-          -pn DemaConsulting.DotnetToolWrapper
-          -pv "$VERSION"
-          -ps DemaConsulting
-          -nsb https://DemaConsulting.com/DotnetToolWrapper
+        run: |
+          dotnet sbommark generate \
+            --folder drop \
+            --subject-name DotnetToolWrapper \
+            --subject-version "$VERSION" \
+            --kind application \
+            --supplier "DEMA Consulting" \
+            --subject-license MIT \
+            --subject-purl "pkg:github/demaconsulting/dotnettoolwrapper@$VERSION" \
+            --subject-url https://github.com/demaconsulting/DotnetToolWrapper \
+            --assets "src/DemaConsulting.DotnetToolWrapper/obj/project.assets.json;tfm=net8.0,net9.0,net10.0,net11.0" \
+            --conformance ntia-2021 \
+            --namespace-base https://github.com/demaconsulting/DotnetToolWrapper/sbom \
+            --random-identity \
+            --output dist
+          mv "dist/DotnetToolWrapper.${VERSION}.cdx.json" dist/DotnetToolWrapper.cdx.json
+          mv "dist/DotnetToolWrapper.${VERSION}.spdx.json" dist/DotnetToolWrapper.spdx.json
 
-      # The Microsoft SBOM tool has no self-validation; this check of its output, run before SpdxTool
-      # changes the document, is its OTS evidence for ReqStream.
-      - name: Assert SBOM with FileAssert
+      - name: Create DotnetToolWrapper.zip
+        shell: bash
+        run: |
+          cd drop
+          zip -r ../dist/DotnetToolWrapper.zip net8.0 net9.0 net10.0 net11.0
+
+      # 'verify' compares every file of the zip with the files that each SBOM lists, by hash, and 'check'
+      # evaluates each SBOM against the NTIA 2021 minimum elements; a difference or a finding fails the build.
+      - name: Verify and check SBOMs with SbomMark
+        shell: bash
+        run: |
+          for sbom in dist/DotnetToolWrapper.cdx.json dist/DotnetToolWrapper.spdx.json; do
+            dotnet sbommark verify dist/DotnetToolWrapper.zip --sbom "$sbom"
+            dotnet sbommark check "$sbom" --profile ntia-2021
+          done
+
+      # The SbomMark self-validation does not cover the SBOMs of a folder; this check of the generated
+      # SBOMs is the OTS evidence for it. The expected file counts (four target frameworks with three
+      # files each) must change when a target framework is added or removed.
+      - name: Assert SBOMs with FileAssert
         run: >
           dotnet fileassert
-          --results artifacts/fileassert-sbom.trx
-          sbom
-
-      - name: Enhance SBOM
-        run: >
-          dotnet spdx-tool
-          run-workflow spdx-workflow.yaml
+          --results artifacts/fileassert-sbommark.trx
+          sbommark
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
           path: |-
-            drop/_manifest/spdx_2.2/*.*
-            drop/net8.0/*.*
-            drop/net9.0/*.*
-            drop/net10.0/*.*
-            drop/net11.0/*.*
+            dist/DotnetToolWrapper.zip
+            dist/DotnetToolWrapper.cdx.json
+            dist/DotnetToolWrapper.spdx.json
 
       - name: Upload OTS validation artifacts
         if: ${{ !cancelled() }}
