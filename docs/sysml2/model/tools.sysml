@@ -17,8 +17,7 @@ package OtsTools {
         part pandoc : Pandoc;
         part reqStream : ReqStream;
         part reviewMark : ReviewMark;
-        part sbomTool : SbomTool;
-        part spdxTool : SpdxTool;
+        part sbomMark : SbomMark;
         part sysml2Tools : SysML2Tools;
         part textLint : TextLint;
         part versionMark : VersionMark;
@@ -97,23 +96,13 @@ package OtsTools {
         }
     }
 
-    part def SbomTool {
-        doc /* OTS tool: Microsoft SBOM tool - generates the SPDX software bill of materials of the wrapper drop folder. */
+    part def SbomMark {
+        doc /* OTS tool: SbomMark - generates, verifies, and checks the CycloneDX and SPDX software bills of materials of the release zip. */
 
         metadata info : SoftwareInfo {
-            designFiles = ("docs/design/ots/tools/sbom-tool.md");
-            verificationFiles = ("docs/verification/ots/tools/sbom-tool.md");
-            requirementFiles = ("docs/reqstream/ots/tools/sbom-tool.yaml");
-        }
-    }
-
-    part def SpdxTool {
-        doc /* OTS tool: SpdxTool - enhances, validates, and summarizes the software bill of materials. */
-
-        metadata info : SoftwareInfo {
-            designFiles = ("docs/design/ots/tools/spdx-tool.md");
-            verificationFiles = ("docs/verification/ots/tools/spdx-tool.md");
-            requirementFiles = ("docs/reqstream/ots/tools/spdx-tool.yaml");
+            designFiles = ("docs/design/ots/tools/sbommark.md");
+            verificationFiles = ("docs/verification/ots/tools/sbommark.md");
+            requirementFiles = ("docs/reqstream/ots/tools/sbommark.yaml");
         }
     }
 

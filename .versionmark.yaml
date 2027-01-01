@@ -16,15 +16,10 @@ tools:
     command: git --version
     regex: '(?i)git version (?<version>\d+\.\d+\.\d+)'
 
-  # Microsoft SBOM Tool (Microsoft.Sbom.DotNetTool from dotnet tool list)
-  sbom-tool:
+  # SbomMark (DemaConsulting.SbomMark.Tool from dotnet tool list)
+  sbommark:
     command: dotnet tool list
-    regex: '(?i)microsoft\.sbom\.dotnettool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
-
-  # SpdxTool (DemaConsulting.SpdxTool from dotnet tool list)
-  spdx-tool:
-    command: dotnet tool list
-    regex: '(?i)demaconsulting\.spdxtool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
+    regex: '(?i)demaconsulting\.sbommark\.tool\s+(?<version>\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)'
 
   # ReqStream (DemaConsulting.ReqStream from dotnet tool list)
   reqstream:

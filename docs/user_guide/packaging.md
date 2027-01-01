@@ -162,6 +162,10 @@ Each folder contains the same three files, built for that .NET version:
 Copy the files of each folder into the matching `tools/{framework}/any/` folder of the package, for
 example the files of `net8.0/` into `tools/net8.0/any/`.
 
+The release also holds `DotnetToolWrapper.spdx.json` and `DotnetToolWrapper.cdx.json`, the SPDX and CycloneDX
+software bills of materials (SBOMs) of the files in `DotnetToolWrapper.zip`. A tool package that publishes its own
+SBOM can merge them to describe the wrapper files that it contains.
+
 ## Step 5: Add the Native Executables
 
 Place the native executables at the root of the package, in folders named after their target, for

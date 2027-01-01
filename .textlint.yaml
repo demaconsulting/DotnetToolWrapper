@@ -48,7 +48,6 @@ words:
   - Dema
   - demaconsulting
   - distinguishability
-  - dotnettool
   - fileshare
   - gmock
   - lintmark
@@ -58,6 +57,8 @@ words:
   - netstandard
   - runtimeconfig
   - SARIF
+  - sbommark
+  - sboms
   - Sensmetry
   - shopt
   - slnx

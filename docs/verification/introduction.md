@@ -29,8 +29,7 @@ OTS tools:
 - **Pandoc**: verification evidence.
 - **ReqStream**: verification evidence.
 - **ReviewMark**: verification evidence.
-- **SbomTool**: verification evidence.
-- **SpdxTool**: verification evidence.
+- **SbomMark**: verification evidence.
 - **SysML2Tools**: verification evidence.
 - **TextLint**: verification evidence.
 - **VersionMark**: verification evidence.

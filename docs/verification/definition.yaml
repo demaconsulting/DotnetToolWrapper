@@ -15,8 +15,7 @@ input-files:
   - docs/verification/ots/tools/pandoc.md
   - docs/verification/ots/tools/reqstream.md
   - docs/verification/ots/tools/reviewmark.md
-  - docs/verification/ots/tools/sbom-tool.md
-  - docs/verification/ots/tools/spdx-tool.md
+  - docs/verification/ots/tools/sbommark.md
   - docs/verification/ots/tools/sysml2tools.md
   - docs/verification/ots/tools/textlint.md
   - docs/verification/ots/tools/versionmark.md
