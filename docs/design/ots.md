@@ -17,14 +17,15 @@ OTS items are selected when they:
 
 ## Version Management Policy
 
-Every OTS tool is pinned to an exact version in the local tool manifest `.config/dotnet-tools.json`, with
-`rollForward` disabled where the tool supports it, and the xUnit packages are pinned in the package references of
-the test project. A build therefore always uses the same tool versions, on a developer machine and in CI.
-Upgrades are proposed by Dependabot or made by a maintainer, and go through the normal pull request review and
-CI checks; an upgrade that changes the behavior a tool is relied on for also requires an update of its
-integration design and requirements. Version numbers are recorded in the software bill of materials, not in this
-document. The manifest also pins DocDown, which development agents use to read PDF and Office documents; it plays no
-part in building, testing, checking, or documenting the wrapper, so it is not an OTS item.
+Every OTS tool is pinned to an exact version in the local tool manifest `.config/dotnet-tools.json`, with `rollForward`
+disabled where the tool supports it, and the xUnit packages are pinned in the package references of the test project. A
+build therefore always uses the same tool versions, on a developer machine and in CI. Upgrades are proposed by
+Dependabot or made by a maintainer, and go through the normal pull request review and CI checks; an upgrade that changes
+the behavior a tool is relied on for also requires an update of its integration design and requirements. Version numbers
+are recorded in the tool manifest and the test project, and VersionMark publishes the tool versions used by each build
+in the Build Notes; they are not recorded in this document. The manifest also pins DocDown, which development agents use
+to read PDF and Office documents; it plays no part in building, testing, checking, or documenting the wrapper, so it is
+not an OTS item.
 
 ## General Integration Approach
 
